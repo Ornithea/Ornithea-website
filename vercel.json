@@ -2,7 +2,25 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/p", "destination": "/pasaporte", "permanent": false },
-    { "source": "/P", "destination": "/pasaporte", "permanent": false }
+    {
+      "source": "/p",
+      "destination": "/pasaporte",
+      "permanent": false
+    },
+    {
+      "source": "/P",
+      "destination": "/pasaporte",
+      "permanent": false
+    },
+    {
+      "source": "/policies/refund-policy",
+      "destination": "/cambios",
+      "permanent": true
+    },
+    {
+      "source": "/policies/refund-policy/",
+      "destination": "/cambios",
+      "permanent": true
+    }
   ]
 }
