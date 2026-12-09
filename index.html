@@ -441,6 +441,22 @@ section{padding:120px 0}
         <div class="col-card__m"><span>Cacao · Marfil</span><span class="col-card__p" data-es="COP 580.000">COP 580,000 · ≈ USD 170</span></div>
         <button type="button" class="col-buy-btn" data-buy="cartera-cana-flecha"><span data-es="Comprar">Buy</span></button>
       </article>
+      <article class="col-card rv" data-handle="bolsa-de-lavado" data-cat="accesorios">
+        <div class="col-card__img"><img src="coleccion/bolsa-a.webp" alt="Bolsa de lavado" loading="lazy"><img class="col-card__alt" src="coleccion/bolsa-b.webp" alt="" loading="lazy"><span class="col-badge col-badge--ok" data-es="Disponible">Available</span></div>
+        <h3 data-es="Bolsa de lavado">Wash bag</h3>
+        <p class="col-card__t" data-es="Lo que se cuida, dura.">What is cared for, lasts.</p>
+        <details class="col-more"><summary><span data-es="Ver detalles">Details</span></summary><p class="col-card__d" data-es="De doble capa: deja pasar el agua y el jabón y protege del roce el lino, la seda, el punto y el encaje. Las bandas le dan estructura; el cierre la mantiene cerrada durante el lavado y su gancho permite colgarla a secar. Llega en su propio pouch, hecho con tela sobrante de nuestras colecciones. Confeccionada a mano en Colombia. Pequeña 35 × 37 cm · Grande 35 × 47 cm. Cuerpo 100 % poliéster · bandas 100 % algodón.">Double-layer: it lets water and soap flow through while protecting linen, silk, knitwear and lace from friction. The bands give it structure; the zipper keeps it closed through the wash, and its loop lets it hang to dry. It comes in its own pouch, made from leftover fabric from our collections. Handmade in Colombia. Small 35 × 37 cm · Large 35 × 47 cm. Body 100% polyester · bands 100% cotton.</p></details>
+        <div class="col-card__m"><span data-es="Blanca · Lino natural">White · Natural linen colour</span><span class="col-card__p" data-es="Desde COP 130.000">From COP 130,000 · ≈ USD 38</span></div>
+        <button type="button" class="col-buy-btn" data-buy="bolsa-de-lavado"><span data-es="Comprar">Buy</span></button>
+      </article>
+      <article class="col-card rv" data-handle="set-bolsas-de-lavado" data-cat="accesorios">
+        <div class="col-card__img"><img src="coleccion/set-a.webp" alt="Set de bolsas de lavado" loading="lazy"><img class="col-card__alt" src="coleccion/bolsa-a.webp" alt="" loading="lazy"><span class="col-badge col-badge--ok" data-es="Disponible">Available</span></div>
+        <h3 data-es="Set de bolsas de lavado">Wash bag set</h3>
+        <p class="col-card__t" data-es="Una pequeña y una grande, para lo delicado.">One small and one large, for your delicates.</p>
+        <details class="col-more"><summary><span data-es="Ver detalles">Details</span></summary><p class="col-card__d" data-es="Una bolsa pequeña (35 × 37 cm) y una grande (35 × 47 cm), de doble capa, cada una con su pouch hecho con tela sobrante de nuestras colecciones. Del mismo color o combinadas. Confeccionadas a mano en Colombia. Cuerpo 100 % poliéster · bandas 100 % algodón.">One small (35 × 37 cm) and one large (35 × 47 cm) double-layer bag, each with its pouch made from leftover fabric from our collections. In the same colour or mixed. Handmade in Colombia. Body 100% polyester · bands 100% cotton.</p></details>
+        <div class="col-card__m"><span data-es="Mismo color o combinadas">Same colour or mixed</span><span class="col-card__p" data-es="COP 260.000">COP 260,000 · ≈ USD 75</span></div>
+        <button type="button" class="col-buy-btn" data-buy="set-bolsas-de-lavado"><span data-es="Comprar">Buy</span></button>
+      </article>
     </div>
     <p class="soon-note col-note" data-es="Precios en pesos colombianos, IVA incluido. Envío gratis en Colombia por compras desde $350.000. El 1 % de cada venta protege a las aves que nos inspiran.">Prices in Colombian pesos, VAT included; USD prices are for reference. Free shipping in Colombia on orders from COP 350,000; international orders via WhatsApp. 1% of every sale protects the birds that inspire us.</p>
     <div class="col-intl"><p data-es="¿Compras desde fuera de Colombia? Escríbenos y te acompañamos con tu pedido y el envío.">Shopping from outside Colombia? Write to us and we will help you with your order and shipping.</p><a class="btn" href="https://wa.me/573169496122?text=Hola%20ORNITHEA%2C%20quisiera%20hacer%20un%20pedido%20internacional" target="_blank" rel="noopener"><span data-es="Escríbenos por WhatsApp">Message us on WhatsApp</span></a></div>
@@ -676,7 +692,7 @@ function openP(handle,card){ov.classList.add('on');var g=document.getElementById
  document.getElementById('obT').textContent=card.querySelector('h3').textContent;document.getElementById('obP').textContent=card.querySelector('.col-card__p').textContent;
  document.getElementById('obOpts').innerHTML='';document.getElementById('obMsg').textContent='';P=null;sel={};setQ(1);upd();
  gql('query($h:String!){product(handle:$h){options{name values} variants(first:50){edges{node{id availableForSale selectedOptions{name value}}}}}}',{h:handle}).then(function(r){P=r.data.product;var h='';
-  P.options.forEach(function(o){var nm=o.name==='Talla'?t('Talla','Size'):o.name==='Color'?'Color':o.name==='Medida'?t('Medida','Size'):o.name;
+  P.options.forEach(function(o){var nm=o.name==='Talla'?t('Talla','Size'):o.name==='Color'?'Color':o.name==='Medida'?t('Medida','Size'):o.name==='Tamaño'?t('Tamaño','Size'):o.name;
    h+='<div class="ob-lb">'+nm+'</div><div class="ob-opts" data-o="'+o.name+'">'+o.values.map(function(v){return '<button type="button" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>';
    if(o.values.length===1)sel[o.name]=o.values[0]});
   document.getElementById('obOpts').innerHTML=h;upd()})}
