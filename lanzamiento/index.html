@@ -39,8 +39,7 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--faint);
 <main>
   <div class="eyebrow">Lanzamiento · Colección TRINO</div>
   <h1>Gracias por <em>acompañarnos.</em></h1>
-  <p class="lead">Regístrate y recibe tu <b style="font-weight:500">tote bag TRINO</b>. También te enviaremos las fotos de esta tarde.</p>
-  <p class="note">Hasta agotar existencias · una por persona</p>
+  <p class="lead">Regístrate y recibe <b style="font-weight:500">una sorpresa en tu correo</b>. También te enviaremos las fotos de esta tarde.</p>
   <form id="f" novalidate>
     <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <label class="f" for="n">Nombre</label>
@@ -49,7 +48,7 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--faint);
     <input type="email" id="e" autocomplete="email" inputmode="email" required>
     <label class="f" for="w">WhatsApp <span>(opcional)</span></label>
     <div class="tel"><b>+57</b><input type="tel" id="w" autocomplete="tel-national" inputmode="numeric" placeholder="300 000 0000"></div>
-    <label class="chk"><input type="checkbox" id="c1" required><span>Autorizo a ORNITHEA SAS a tratar mis datos para registrar mi asistencia al lanzamiento y enviarme las fotos e información del evento, según su <a href="/privacidad" target="_blank">política de tratamiento de datos</a>.</span></label>
+    <label class="chk"><input type="checkbox" id="c1" required><span>Autorizo a ORNITHEA SAS a tratar mis datos para registrar mi asistencia al lanzamiento y enviarme la sorpresa de bienvenida, las fotos e información del evento, según su <a href="/privacidad" target="_blank">política de tratamiento de datos</a>.</span></label>
     <label class="chk"><input type="checkbox" id="c2"><span>Quiero recibir noticias de la marca y novedades de sus colecciones. Puedo darme de baja cuando quiera.</span></label>
     <button type="submit">Registrarme</button>
     <p class="msg" id="m"></p>
@@ -76,7 +75,7 @@ f.addEventListener('submit',function(e){
     var extra=document.getElementById('c2').checked?post(NEWS,(function(){var d=new FormData();d.append('EMAIL',em);d.append('email_address_check',hp);d.append('locale','es');return d})()).catch(function(){}):Promise.resolve();
     return extra;
   }).then(function(){
-    f.outerHTML='<div class="done"><h2>¡Gracias, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'!</h2><p>Tu registro quedó listo.</p><p class=\'show\'>Muestra esta pantalla a nuestro equipo para recibir tu tote bag.</p><p>Disfruta la tarde.</p></div>';
+    f.outerHTML='<div class="done"><h2>¡Gracias, '+n.split(' ')[0].replace(/[<>&"]/g,'')+'!</h2><p>Tu registro quedó listo.</p><p class=\'show\'>Revisa tu correo: te enviamos tu sorpresa.</p><p>Disfruta la tarde.</p></div>';
   }).catch(function(){b.disabled=false;m.textContent='No pudimos guardar tus datos. Inténtalo de nuevo o pide ayuda a nuestro equipo.'});
 });
 })();
