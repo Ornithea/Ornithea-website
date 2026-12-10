@@ -59,6 +59,8 @@ footer{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--faint);
 (function(){
 var EVT='https://35e7d081.sibforms.com/serve/MUIFAEVHrUGG5BAoareLpV7m_D6XC102Prw5rpjsNCnnAexJx1rk0wo2YMTLcBBRMhh-mTFg0R8lYPraM8trI6J_LIsEJqbsYZmWG7o0H7ROoiF84a4MlA96DSVcm0sZw7XPjj3A3UiMiYgbQJu4xZ5j4862NLGNqYGi7P_JnRVz_Xaqb6ZsFKbFwAz9WJQZwrcbWE09lKQr_VoH_w==';
 var NEWS='https://35e7d081.sibforms.com/serve/MUIFAK9itSiJXMhp9pHDCOIHB3RByAdSvpSjke8aYVbt2aPMFemHvzQK3h1b4Gb_h9szOygWiBtTc5497VoSDQaXhV5NHR2544XNHP8OOiQH2i5xnKlQ_LBqRAHS1N_0D8MnlsgrBrougLQWWKjaP5TUr6zFNeyineqyDRI7qf5HqAEr9-IVacdvvd0EJorDlJ3yxmaLLVPLrfukUw==';
+var CIERRE=Date.parse('2026-12-12T23:00:00-05:00');
+if(Date.now()>=CIERRE){var mm=document.querySelector('main');mm.innerHTML='<div class="eyebrow">Lanzamiento · Colección TRINO</div><h1>Gracias por tu <em>interés.</em></h1><p class="lead">El registro del lanzamiento ya cerró.</p><p class="lead"><a href="/#lista">Únete a nuestra lista</a> para recibir las novedades de ORNITHEA.</p>';return;}
 var f=document.getElementById('f'),m=document.getElementById('m');
 function post(url,fd){return fetch(url+'?isAjax=1',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){if(!j||!j.success)throw new Error('brevo');return j})}
 f.addEventListener('submit',function(e){
