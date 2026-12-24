@@ -22,7 +22,7 @@ sub(r'<meta name="description" content="[^"]*">','<meta name="description" conte
 # 3) precios solo en dolares
 sub(r'<span class="col-card__p" data-es="[^"]*">(From )?COP [0-9,]+ · ≈ USD ([0-9]+)</span>',lambda m:'<span class="col-card__p" data-es="%sUSD %s">%sUSD %s</span>'%(m.group(1) or '',m.group(2),m.group(1) or '',m.group(2)))
 # 4) barra superior y nota de precios
-sub(r'(Discover it</a>) · Free shipping in Colombia from COP 350,000',r'\1 · Ships from Colombia to the United States')
+sub(r'<div class="topbar">.*?</div>','<div class="topbar"><span>TRINO · First collection · <a href="#trino" data-page="home" data-go="trino" style="border-bottom:1px solid currentColor">Discover it</a> · Ships from Colombia to the United States</span></div>',count=1,flags=re.S)
 sub(r'(<p class="soon-note col-note" data-es=")[^"]*(">)[^<]*(</p>)',r'\1Prices in US dollars. Ships from Colombia to the United States. 1% of every sale protects the birds that inspire us.\2Prices in US dollars. Ships from Colombia to the United States. 1% of every sale protects the birds that inspire us.\3',count=1)
 # 5) compras pendientes: botones desactivados y sin carrito de la tienda en pesos
 sub(r'<button type="button" class="col-buy-btn" data-buy="[^"]*"><span data-es="[^"]*">[^<]*</span></button>','<button type="button" class="col-buy-btn" disabled aria-disabled="true"><span data-es="Coming soon">Coming soon</span></button>')
