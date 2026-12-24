@@ -27,29 +27,29 @@ for h,body in cards:
     if im.height>1500: y=int((im.height-1500)*0.3); im=im.crop((0,y,1200,y+1500))
     im.save(os.path.join(root,og),'JPEG',quality=84,optimize=True,progressive=True)
     ow,oh=im.size
-    u='https://ornitheastyle.com/prenda/'+h
+    u='https://www.ornitheastyle.com/prenda/'+h
     e=lambda x: html.escape(x,quote=True)
     p=base
     p=re.sub(r'<title>[^<]*</title>','<title>%s · ORNITHEA</title>'%e(name),p,count=1)
     p=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="%s">'%e(short or name),p,count=1)
-    p=p.replace('<link rel="canonical" href="https://ornitheastyle.com/">','<link rel="canonical" href="%s">'%u,1)
+    p=p.replace('<link rel="canonical" href="https://www.ornitheastyle.com/">','<link rel="canonical" href="%s">'%u,1)
     p=p.replace('<meta property="og:type" content="website">','<meta property="og:type" content="product">',1)
-    p=p.replace('<meta property="og:url" content="https://ornitheastyle.com/">','<meta property="og:url" content="%s">'%u,1)
+    p=p.replace('<meta property="og:url" content="https://www.ornitheastyle.com/">','<meta property="og:url" content="%s">'%u,1)
     p=re.sub(r'<meta property="og:title" content="[^"]*">','<meta property="og:title" content="%s · ORNITHEA">'%e(name),p,count=1)
     p=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="%s">'%e(short or name),p,count=1)
-    p=p.replace('<meta property="og:image" content="https://ornitheastyle.com/og-image.jpg">','<meta property="og:image" content="https://ornitheastyle.com/%s">'%og,1)
+    p=p.replace('<meta property="og:image" content="https://www.ornitheastyle.com/og-image.jpg">','<meta property="og:image" content="https://www.ornitheastyle.com/%s">'%og,1)
     p=re.sub(r'<meta property="og:image:width" content="\d+">','<meta property="og:image:width" content="%d">'%ow,p,count=1)
     p=re.sub(r'<meta property="og:image:height" content="\d+">','<meta property="og:image:height" content="%d">'%oh,p,count=1)
-    ld={"@context":"https://schema.org","@type":"Product","name":name,"description":desc or name,"image":"https://ornitheastyle.com/"+og,"brand":{"@type":"Brand","name":"ORNITHEA"},"url":u}
+    ld={"@context":"https://schema.org","@type":"Product","name":name,"description":desc or name,"image":"https://www.ornitheastyle.com/"+og,"brand":{"@type":"Brand","name":"ORNITHEA"},"url":u}
     if num: ld["offers"]={"@type":"Offer","priceCurrency":"COP","price":num,"url":u,"availability":"https://schema.org/InStock"}
     p=p.replace('</head>','<script type="application/ld+json">%s</script>\n</head>'%json.dumps(ld,ensure_ascii=False),1)
     open(os.path.join(out,h+'.html'),'w',encoding='utf-8').write(p)
     urls.append(u)
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-for u in ['https://ornitheastyle.com/','https://ornitheastyle.com/us','https://ornitheastyle.com/pasaporte','https://ornitheastyle.com/cambios','https://ornitheastyle.com/privacidad']+urls:
+for u in ['https://www.ornitheastyle.com/','https://www.ornitheastyle.com/us','https://www.ornitheastyle.com/pasaporte','https://www.ornitheastyle.com/cambios','https://www.ornitheastyle.com/privacidad']+urls:
     sm+='  <url><loc>%s</loc></url>\n'%u
 sm+='</urlset>\n'
 open(os.path.join(root,'sitemap.xml'),'w').write(sm)
 if not os.path.exists(os.path.join(root,'robots.txt')):
-    open(os.path.join(root,'robots.txt'),'w').write('User-agent: *\nAllow: /\nSitemap: https://ornitheastyle.com/sitemap.xml\n')
+    open(os.path.join(root,'robots.txt'),'w').write('User-agent: *\nAllow: /\nSitemap: https://www.ornitheastyle.com/sitemap.xml\n')
 print(len(urls),'prendas')

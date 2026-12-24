@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ornitheastyle.com/sitemap.xml
+Sitemap: https://www.ornitheastyle.com/sitemap.xml

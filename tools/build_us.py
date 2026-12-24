@@ -22,7 +22,7 @@ s=s.replace('<label class="consent"><input type="checkbox" id="consent" form="si
 s=s.replace('<li><a href="/privacidad.html"><span  data-es="Política de datos">Privacy policy</span></a></li>','<li><a href="/us/privacy">Privacy policy</a></li>',1)
 s=s.replace('class="col-card__lnk" href="/prenda/','class="col-card__lnk" href="/us#')
 sub(r'<html lang="en"','<html lang="en-US"',count=1)
-sub(r'<link rel="canonical" href="https://ornitheastyle.com/">','<link rel="canonical" href="https://ornitheastyle.com/us">',count=1)
+sub(r'<link rel="canonical" href="https://www.ornitheastyle.com/">','<link rel="canonical" href="https://www.ornitheastyle.com/us">',count=1)
 sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="ORNITHEA · Made unhurriedly in Colombia, in the name of the birds. TRINO, our first collection, dedicated to Apolinar\'s Wren. Prices in US dollars.">',count=1)
 # 3) precios solo en dolares
 sub(r'<span class="col-card__p" data-es="[^"]*">(From )?COP [0-9,]+ · ≈ USD ([0-9]+)</span>',lambda m:'<span class="col-card__p" data-es="%sUSD %s">%sUSD %s</span>'%(m.group(1) or '',m.group(2),m.group(1) or '',m.group(2)))
