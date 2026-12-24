@@ -280,7 +280,7 @@ section{padding:120px 0}
 .col-card__t{display:none}.col-card__m>span:first-child{display:none}.col-card__m{justify-content:flex-start;margin-top:14px}.col-card .col-buy-btn{display:none}
 
 @media (max-width:900px){.col-grid{grid-template-columns:repeat(2,1fr);gap:40px 18px}}
-@media (max-width:560px){.col-grid{grid-template-columns:1fr}.col-tabs{gap:22px;flex-wrap:wrap}}
+@media (max-width:560px){.col-grid{grid-template-columns:repeat(2,1fr);gap:34px 12px}.col-card h3{font-size:16px;margin-top:12px;line-height:1.25}.col-card__m{margin-top:8px}.col-card__p{font-size:10px;letter-spacing:.1em;white-space:normal}.col-tabs{gap:22px;flex-wrap:wrap}}
 .film{display:grid;grid-template-columns:minmax(0,360px) minmax(0,380px);gap:72px;align-items:center;justify-content:center;max-width:1020px;margin:0 auto 110px}
 .film__v{position:relative;aspect-ratio:9/16;background:var(--bg2);overflow:hidden}
 .film__v video{width:100%;height:100%;object-fit:cover;display:block}
@@ -320,7 +320,7 @@ section{padding:120px 0}
 
 
 .col-card__img{cursor:zoom-in}
-.col-card h3{cursor:pointer}
+.col-card h3{cursor:pointer}.col-card__lnk{color:inherit;text-decoration:none}
 .ob-box{max-width:1040px}
 .ob-gal{position:relative;background:var(--bg2)}
 .ob-gal #obImg{width:100%;height:100%;max-height:88vh;object-fit:cover;aspect-ratio:3/4;display:block}
@@ -335,6 +335,7 @@ section{padding:120px 0}
 .ob-colors{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .ob-pre{font-size:13px;color:var(--ink2);margin-bottom:6px}
 .ob-pre:empty,.ob-tag:empty,.ob-desc:empty{display:none}
+.ob-share{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}.ob-share a,.ob-share button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.ob-share a:hover,.ob-share button:hover{color:var(--ink)}
 .ob-how{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .ob-how ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--ink2)}
 .ob-how a{color:inherit;text-decoration:underline}
@@ -401,7 +402,7 @@ section{padding:120px 0}
     <div class="col-grid">
       <article class="col-card rv" data-handle="blusa-lino-escote-v-bolero" data-cat="mujer">
         <div class="col-card__img"><img src="/coleccion/blu01-a.webp" alt="Blusa de lino con escote en V y bolero" loading="lazy"><img class="col-card__alt" src="/coleccion/blu01-b.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Blusa de lino con escote en V y bolero">Linen V-neck blouse with peplum</h3>
+        <h3><a class="col-card__lnk" href="/us#blusa-lino-escote-v-bolero" data-es="Blusa de lino con escote en V y bolero">Linen V-neck blouse with peplum</a></h3>
         <p class="col-card__t" data-es="Un vuelo suave en el talle, como el ala que se abre.">A soft flight at the waist, like a wing unfolding.</p>
         <p class="col-card__d" hidden data-es="Lino de fibra europea certificada European Flax™, en una blusa de escote en V con botonadura frontal y un bolero que da movimiento al talle. Un lino que se vuelve más suave con cada lavada.">European Flax™ certified linen, in a V-neck blouse with a front button placket and a peplum that brings movement to the waist. A linen that grows softer with every wash.</p>
         <div class="col-card__m"><span data-es="Verde militar · Crudo">Military green · Cream</span><span class="col-card__p" data-es="USD 245">USD 245</span></div>
@@ -409,7 +410,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="pantalon-palazzo-lino" data-cat="mujer">
         <div class="col-card__img"><img src="/coleccion/pan01-a.webp" alt="Pantalón palazzo de lino" loading="lazy"><img class="col-card__alt" src="/coleccion/pan01-b.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Pantalón palazzo de lino">Linen palazzo trousers</h3>
+        <h3><a class="col-card__lnk" href="/us#pantalon-palazzo-lino" data-es="Pantalón palazzo de lino">Linen palazzo trousers</a></h3>
         <p class="col-card__t" data-es="Amplio y sereno, como el ave que planea.">Wide and serene, like a bird in a glide.</p>
         <p class="col-card__d" hidden data-es="Lino de fibra europea certificada European Flax™, en proporciones palazzo de caída amplia y serena. Bolsillos al frente y una silueta que alarga y acompaña el movimiento.">European Flax™ certified linen in palazzo proportions, with a wide, serene drape. Front pockets and a silhouette that lengthens and moves with you.</p>
         <div class="col-card__m"><span data-es="Verde militar · Crudo">Military green · Cream</span><span class="col-card__p" data-es="USD 275">USD 275</span></div>
@@ -417,7 +418,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="blusa-escote-v-algodon-lino" data-cat="mujer">
         <div class="col-card__img"><img src="/coleccion/blu04-f1.webp" alt="Blusa de algodón y lino con escote en V" loading="lazy"><img class="col-card__alt" src="/coleccion/blu04-f2.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Blusa de algodón y lino con escote en V">Cotton and linen V-neck blouse</h3>
+        <h3><a class="col-card__lnk" href="/us#blusa-escote-v-algodon-lino" data-es="Blusa de algodón y lino con escote en V">Cotton and linen V-neck blouse</a></h3>
         <p class="col-card__t" data-es="Líneas limpias, como el contorno de un ave en reposo.">Clean lines, like the outline of a bird at rest.</p>
         <p class="col-card__d" hidden data-es="Algodón importado y lino de fibra europea certificada European Flax™, en una blusa sin mangas de escote en V, con botonadura frontal de botones forrados en la misma tela. Un corte recto y sereno que acompaña los palazzo de la colección.">Imported cotton and European Flax™ certified linen, in a sleeveless V-neck blouse with a front placket of fabric-covered buttons. A straight, serene cut that pairs with the collection's palazzo trousers.</p>
         <div class="col-card__m"><span data-es="Natural · Verde oliva">Natural · Olive</span><span class="col-card__p" data-es="USD 165">USD 165</span></div>
@@ -426,7 +427,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="pantalon-palazzo-cotillas" data-cat="mujer">
         <div class="col-card__img"><img src="/coleccion/pan02-f1.webp" alt="Pantalón palazzo con cotillas" loading="lazy"><img class="col-card__alt" src="/coleccion/pan02-f2.webp" alt="" loading="lazy"><img class="col-card__alt" src="/coleccion/pan02-c.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Pantalón palazzo con cotillas">Palazzo trousers with yokes</h3>
+        <h3><a class="col-card__lnk" href="/us#pantalon-palazzo-cotillas" data-es="Pantalón palazzo con cotillas">Palazzo trousers with yokes</a></h3>
         <p class="col-card__t" data-es="Firme en el talle y libre en el paso, como el ave que se posa y alza el vuelo.">Firm at the waist and free in the stride, like a bird that lands and takes flight.</p>
         <p class="col-card__d" hidden data-es="Algodón importado y lino de fibra europea certificada European Flax™, en proporciones palazzo: cotillas en delantero y posterior, costuras subrayadas con zurcido visible y bolsillos de ribete. Estructura y soltura en una misma prenda.">Imported cotton and European Flax™ certified linen, in palazzo proportions: yokes front and back, seams traced with visible darning and welt pockets. Structure and ease in one garment.</p>
         <div class="col-card__m"><span data-es="Verde oliva · Natural">Olive · Natural</span><span class="col-card__p" data-es="USD 210">USD 210</span></div>
@@ -435,7 +436,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="vestido-mangas-voluminosas" data-cat="mujer">
         <div class="col-card__img"><img src="/coleccion/ves01-f1.webp" alt="Vestido de mangas voluminosas" loading="lazy"><img class="col-card__alt" src="/coleccion/ves01-f2.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Vestido de mangas voluminosas">Dress with voluminous sleeves</h3>
+        <h3><a class="col-card__lnk" href="/us#vestido-mangas-voluminosas" data-es="Vestido de mangas voluminosas">Dress with voluminous sleeves</a></h3>
         <p class="col-card__t" data-es="Mangas que se abren como alas en reposo.">Sleeves that open like wings at rest.</p>
         <p class="col-card__d" hidden data-es="Algodón y viscosa de caída fluida, en un vestido recto de escote en V y mangas voluminosas recogidas en el puño. Una silueta serena que se transforma con un cinturón (el fajón de la fotografía se ofrece por separado).">Cotton and viscose with a fluid drape, in a straight V-neck dress with voluminous sleeves gathered at the cuff. A serene silhouette that a belt transforms (the belt shown is offered separately).</p>
         <div class="col-card__m"><span data-es="Cocoa">Cocoa</span><span class="col-card__p" data-es="USD 225">USD 225</span></div>
@@ -443,7 +444,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="camisa-algodon-bordada" data-cat="mujer">
         <div class="col-card__img"><img src="/coleccion/cam02-f1.webp" alt="Camisa de algodón con bordado" loading="lazy"><img class="col-card__alt" src="/coleccion/cam02-f2.webp" alt="" loading="lazy"><img class="col-card__alt" src="/coleccion/cam02-ivory.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Camisa de algodón con bordado">Embroidered cotton shirt</h3>
+        <h3><a class="col-card__lnk" href="/us#camisa-algodon-bordada" data-es="Camisa de algodón con bordado">Embroidered cotton shirt</a></h3>
         <p class="col-card__t" data-es="Clara y esencial, como la primera luz en que cantan las aves.">Clear and essential, like the first light when birds begin to sing.</p>
         <p class="col-card__d" hidden data-es="Algodón importado, fino y liviano, cortado con la precisión de la camisería clásica: cuello estructurado, puños y botonadura completa. El isotipo de ORNITHEA, bordado en el pecho.">Imported cotton, fine and light, cut with the precision of classic shirtmaking: a structured collar, cuffs and a full placket. The ORNITHEA isotype, embroidered on the chest.</p>
         <div class="col-card__m"><span data-es="Amarillo pálido · Marfil">Pale yellow · Ivory</span><span class="col-card__p" data-es="USD 150">USD 150</span></div>
@@ -451,7 +452,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="camisa-saten-bordada" data-cat="mujer">
         <div class="col-card__img"><img src="/coleccion/cam03-f1.webp" alt="Camisa en satén de algodón con bordado" loading="lazy"><img class="col-card__alt" src="/coleccion/cam03-f2.webp" alt="" loading="lazy"><img class="col-card__alt" src="/coleccion/cam03-cafe.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Camisa en satén de algodón con bordado">Embroidered cotton-satin shirt</h3>
+        <h3><a class="col-card__lnk" href="/us#camisa-saten-bordada" data-es="Camisa en satén de algodón con bordado">Embroidered cotton-satin shirt</a></h3>
         <p class="col-card__t" data-es="Con el brillo de las plumas al sol de la tarde.">With the sheen of feathers in the afternoon sun.</p>
         <p class="col-card__d" hidden data-es="Satén de algodón de brillo sutil, que se enciende con la luz de la tarde y cae con suavidad sobre el cuerpo. El monograma de ORNITHEA, bordado tono sobre tono en el pecho.">Cotton satin with a quiet sheen that comes alive in the evening light and falls softly on the body. The ORNITHEA monogram, embroidered tone on tone on the chest.</p>
         <div class="col-card__m"><span data-es="Verde · Café">Green · Brown</span><span class="col-card__p" data-es="USD 160">USD 160</span></div>
@@ -459,7 +460,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="camiseta-coleccion-cucarachero-apolinar" data-cat="unisex">
         <div class="col-card__img"><img src="/coleccion/cst-e1-m1.webp" alt="Camiseta de colección Cucarachero de Apolinar · Serie Aves N.º 1" loading="lazy"><img class="col-card__alt" src="/coleccion/cst-e1-f1.webp" alt="" loading="lazy"><img class="col-card__alt" src="/coleccion/cst-e1-f2.webp" alt="" loading="lazy"><img class="col-card__alt" src="/coleccion/cst-e1-cert.webp" alt="" loading="lazy"><span class="col-badge col-badge--ok" data-es="Edición de 62">Edition of 62</span></div>
-        <h3 data-es="Camiseta de colección · Cucarachero de Apolinar">Collector t-shirt · Apolinar's Wren</h3>
+        <h3><a class="col-card__lnk" href="/us#camiseta-coleccion-cucarachero-apolinar" data-es="Camiseta de colección · Cucarachero de Apolinar">Collector t-shirt · Apolinar's Wren</a></h3>
         <p class="col-card__t" data-es="Serie Aves N.º 1: un ave, una edición, sin reediciones.">Bird Series No. 1: one bird, one edition, never reissued.</p>
         <p class="col-card__d" hidden data-es="La primera camiseta de la Serie Aves rinde homenaje al Cucarachero de Apolinar, ave emblema de TRINO que solo existe en Colombia. El diseño va estampado al centro del pecho, sobre algodón peruano de tacto suave, en un corte unisex. Edición de 62 piezas, cada una con su certificado numerado.">The first t-shirt in the Bird Series honours Apolinar's Wren, TRINO's emblem bird, found only in Colombia. The design is printed at the centre of the chest, on soft Peruvian cotton, in a unisex fit. An edition of 62 pieces, each with its numbered certificate.</p>
         <div class="col-card__m"><span data-es="Arena · Habano">Sand · Tan</span><span class="col-card__p" data-es="USD 105">USD 105</span></div>
@@ -467,7 +468,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="camiseta-unisex-bordada" data-cat="unisex">
         <div class="col-card__img"><img src="/coleccion/cst-f1.webp" alt="Camiseta unisex bordada" loading="lazy"><img class="col-card__alt" src="/coleccion/cst-f2.webp" alt="" loading="lazy"><img class="col-card__alt" src="/coleccion/cst-c.webp" alt="" loading="lazy"><img class="col-card__alt" src="/coleccion/cst-d.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Camiseta unisex bordada">Embroidered unisex t-shirt</h3>
+        <h3><a class="col-card__lnk" href="/us#camiseta-unisex-bordada" data-es="Camiseta unisex bordada">Embroidered unisex t-shirt</a></h3>
         <p class="col-card__t" data-es="Un ave bordada cerca del corazón.">A bird embroidered close to the heart.</p>
         <p class="col-card__d" hidden data-es="Algodón peruano de tacto suave y generoso, elegido para acompañarte por años. El isotipo de ORNITHEA, bordado en el pecho; en el tono Moonbeam · Arena, las iniciales OR. Una silueta sencilla, pensada para todos y confeccionada en Colombia.">Peruvian cotton, soft and substantial, chosen to stay with you for years. The ORNITHEA isotype, embroidered on the chest; in Moonbeam · Sand, the OR initials. A simple silhouette, made for everyone and sewn in Colombia.</p>
         <div class="col-card__m"><span data-es="Blanco hueso · Avena · Verde">Off-white · Oatmeal · Green</span><span class="col-card__p" data-es="USD 55">USD 55</span></div>
@@ -475,7 +476,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="fajon-con-tiras" data-cat="accesorios">
         <div class="col-card__img"><img src="/coleccion/fajon-f1.webp" alt="Fajón con tiras" loading="lazy"><img class="col-card__alt" src="/coleccion/fajon-f2.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Fajón con tiras">Fringed leather belt</h3>
+        <h3><a class="col-card__lnk" href="/us#fajon-con-tiras" data-es="Fajón con tiras">Fringed leather belt</a></h3>
         <p class="col-card__t" data-es="Tiras que se mueven como plumas al viento.">Fringe that moves like feathers in the wind.</p>
         <p class="col-card__d" hidden data-es="Un diseño exclusivo de ORNITHEA: cuero trabajado a mano por artesanos colombianos, que abraza la cintura y se abre en tiras que acompañan tu caminar. Grabado con el sello ORNITHEA. Edición limitada de 6 piezas.">An ORNITHEA exclusive design: leather worked by hand by Colombian artisans, holding the waist and opening into fringe that follows each step. Engraved with the ORNITHEA mark. Limited edition of 6 pieces.</p>
         <div class="col-card__m"><span data-es="Miel">Honey</span><span class="col-card__p" data-es="USD 255">USD 255</span></div>
@@ -483,7 +484,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="cinturon-trenzado" data-cat="accesorios">
         <div class="col-card__img"><img src="/coleccion/trenzado-f1.webp" alt="Cinturón trenzado" loading="lazy"><img class="col-card__alt" src="/coleccion/trenzado-f2.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Cinturón trenzado">Braided leather belt</h3>
+        <h3><a class="col-card__lnk" href="/us#cinturon-trenzado" data-es="Cinturón trenzado">Braided leather belt</a></h3>
         <p class="col-card__t" data-es="Tejido tira a tira, como se teje un nido.">Woven strip by strip, the way a nest is made.</p>
         <p class="col-card__d" hidden data-es="Cordones de cuero trenzados a mano, que se anudan a tu manera: al frente, al costado, con las borlas sueltas. Grabado con el sello ORNITHEA. Edición limitada de 6 piezas.">Leather cords braided by hand, to tie your way: at the front, at the side, tassels loose. Engraved with the ORNITHEA mark. Limited edition of 6 pieces.</p>
         <div class="col-card__m"><span data-es="Miel">Honey</span><span class="col-card__p" data-es="USD 215">USD 215</span></div>
@@ -491,7 +492,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="cartera-cana-flecha" data-cat="accesorios">
         <div class="col-card__img"><img src="/coleccion/cartera-f1.webp" alt="Cartera sobre en caña flecha" loading="lazy"><img class="col-card__alt" src="/coleccion/cartera-f2.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Cartera sobre en caña flecha">Caña flecha envelope clutch</h3>
+        <h3><a class="col-card__lnk" href="/us#cartera-cana-flecha" data-es="Cartera sobre en caña flecha">Caña flecha envelope clutch</a></h3>
         <p class="col-card__t" data-es="Redonda y protectora, como un nido.">Round and sheltering, like a nest.</p>
         <p class="col-card__d" hidden data-es="Caña flecha de 19 vueltas, tejida a mano en la tradición zenú del Caribe colombiano. Forrada en algodón egipcio, con cierre interior y la insignia de ORNITHEA en zamac. Una pieza para heredar. Edición de 6 piezas por color.">19-braid caña flecha, hand-woven in the Zenú tradition of Colombia’s Caribbean coast. Lined in Egyptian cotton, with an inner zip and the ORNITHEA insignia in zamak. A piece to pass down. Edition of 6 per colour.</p>
         <div class="col-card__m"><span data-es="Cacao · Marfil">Cocoa brown · Ivory</span><span class="col-card__p" data-es="USD 170">USD 170</span></div>
@@ -499,7 +500,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="bolsa-de-lavado" data-cat="accesorios">
         <div class="col-card__img"><img src="/coleccion/bolsa-a.webp" alt="Bolsa de lavado" loading="lazy"><img class="col-card__alt" src="/coleccion/bolsa-b.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Bolsa de lavado">Wash bag</h3>
+        <h3><a class="col-card__lnk" href="/us#bolsa-de-lavado" data-es="Bolsa de lavado">Wash bag</a></h3>
         <p class="col-card__t" data-es="Lo que se cuida, dura.">What is cared for, lasts.</p>
         <p class="col-card__d" hidden data-es="De doble capa: deja pasar el agua y el jabón y protege del roce el lino, la seda, el punto y el encaje. Las bandas le dan estructura; el cierre la mantiene cerrada durante el lavado y su gancho permite colgarla a secar. Llega en su propio pouch, hecho con tela sobrante de nuestras colecciones. Confeccionada a mano en Colombia. Pequeña 35 × 37 cm · Grande 35 × 47 cm. Cuerpo 100 % poliéster · bandas 100 % algodón.">Double-layer: it lets water and soap flow through while protecting linen, silk, knitwear and lace from friction. The bands give it structure; the zipper keeps it closed through the wash, and its loop lets it hang to dry. It comes in its own pouch, made from leftover fabric from our collections. Handmade in Colombia. Small 35 × 37 cm · Large 35 × 47 cm. Body 100% polyester · bands 100% cotton.</p>
         <div class="col-card__m"><span data-es="Blanca · Lino natural">White · Natural linen colour</span><span class="col-card__p" data-es="From USD 38">From USD 38</span></div>
@@ -507,7 +508,7 @@ section{padding:120px 0}
       </article>
       <article class="col-card rv" data-handle="set-bolsas-de-lavado" data-cat="accesorios">
         <div class="col-card__img"><img src="/coleccion/set-a.webp" alt="Set de bolsas de lavado" loading="lazy"><img class="col-card__alt" src="/coleccion/bolsa-a.webp" alt="" loading="lazy"></div>
-        <h3 data-es="Set de bolsas de lavado">Wash bag set</h3>
+        <h3><a class="col-card__lnk" href="/us#set-bolsas-de-lavado" data-es="Set de bolsas de lavado">Wash bag set</a></h3>
         <p class="col-card__t" data-es="Una pequeña y una grande, para lo delicado.">One small and one large, for your delicates.</p>
         <p class="col-card__d" hidden data-es="Una bolsa pequeña (35 × 37 cm) y una grande (35 × 47 cm), de doble capa, cada una con su pouch hecho con tela sobrante de nuestras colecciones. Del mismo color o combinadas. Confeccionadas a mano en Colombia. Cuerpo 100 % poliéster · bandas 100 % algodón.">One small (35 × 37 cm) and one large (35 × 47 cm) double-layer bag, each with its pouch made from leftover fabric from our collections. In the same colour or mixed. Handmade in Colombia. Body 100% polyester · bands 100% cotton.</p>
         <div class="col-card__m"><span data-es="Mismo color o combinadas">Same colour or mixed</span><span class="col-card__p" data-es="USD 75">USD 75</span></div>
@@ -734,7 +735,7 @@ c.forEach(function(k){var box=k.querySelector('.col-card__img'),im=box.querySele
 })();
 </script>
 
-<script>window.OB_US=true</script><div class="ob-ov" id="obOv" role="dialog" aria-modal="true"><div class="ob-box"><button class="ob-x" id="obX" aria-label="Cerrar">×</button><div class="ob-gal"><img id="obImg" alt=""><button type="button" class="ob-nav ob-prev" id="obPrev" aria-label="Anterior">&#8249;</button><button type="button" class="ob-nav ob-next" id="obNext" aria-label="Siguiente">&#8250;</button><div class="ob-th" id="obTh"></div></div><div class="ob-in"><h3 id="obT"></h3><div class="ob-pr" id="obP"></div><p class="ob-tag" id="obTag"></p><p class="ob-desc" id="obDesc"></p><p class="ob-colors" id="obColors"></p><p class="ob-pre" id="obPre"></p><div id="obOpts"></div><p class="ob-model" id="obModel" data-es="La modelo usa talla S.">The model wears size S.</p><details class="ob-guide" id="obGuide"><summary><span data-es="Guía de tallas">Size guide</span></summary><table><thead><tr><th data-es="Talla">Size</th><th data-es="Busto">Bust</th><th data-es="Cintura">Waist</th><th data-es="Cadera">Hips</th></tr></thead><tbody><tr><td>S · 8</td><td>96</td><td>76</td><td>104</td></tr><tr><td>M · 10</td><td>100</td><td>80</td><td>108</td></tr><tr><td>L · 12</td><td>104</td><td>84</td><td>112</td></tr><tr><td>XL · 14</td><td>108</td><td>88</td><td>116</td></tr></tbody></table><p data-es="Medidas en centímetros. ¿Dudas con tu talla? Escríbenos por WhatsApp.">Measurements in centimetres. Unsure about your size? Message us on WhatsApp.</p></details><div class="ob-qrow" style="display:none"><div class="ob-lb" data-es="Cantidad">Quantity</div><div class="ob-qty"><button type="button" id="obQm" aria-label="−">−</button><span id="obQn">1</span><button type="button" id="obQp" aria-label="+">+</button></div></div><button class="ob-add" id="obAdd" disabled><span data-es="Coming soon">Coming soon</span></button><div class="ob-msg" id="obMsg"></div><div class="ob-how" id="obHow"><div class="ob-lb" data-es="How to order">How to order</div><ul><li data-es="Online ordering in US dollars opens soon.">Online ordering in US dollars opens soon.</li><li data-es="x">Want a piece now? <a href="https://wa.me/573169496122" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will help you with your order.</li><li data-es="Every piece ships from Colombia to the United States.">Every piece ships from Colombia to the United States.</li><li data-es="Pre-order pieces are made as a priority and ship in 2 to 4 weeks.">Pre-order pieces are made as a priority and ship in 2 to 4 weeks.</li></ul></div></div></div></div>
+<script>window.OB_US=true</script><div class="ob-ov" id="obOv" role="dialog" aria-modal="true"><div class="ob-box"><button class="ob-x" id="obX" aria-label="Cerrar">×</button><div class="ob-gal"><img id="obImg" alt=""><button type="button" class="ob-nav ob-prev" id="obPrev" aria-label="Anterior">&#8249;</button><button type="button" class="ob-nav ob-next" id="obNext" aria-label="Siguiente">&#8250;</button><div class="ob-th" id="obTh"></div></div><div class="ob-in"><h3 id="obT"></h3><div class="ob-pr" id="obP"></div><p class="ob-tag" id="obTag"></p><p class="ob-desc" id="obDesc"></p><p class="ob-colors" id="obColors"></p><p class="ob-pre" id="obPre"></p><div id="obOpts"></div><p class="ob-model" id="obModel" data-es="La modelo usa talla S.">The model wears size S.</p><details class="ob-guide" id="obGuide"><summary><span data-es="Guía de tallas">Size guide</span></summary><table><thead><tr><th data-es="Talla">Size</th><th data-es="Busto">Bust</th><th data-es="Cintura">Waist</th><th data-es="Cadera">Hips</th></tr></thead><tbody><tr><td>S · 8</td><td>96</td><td>76</td><td>104</td></tr><tr><td>M · 10</td><td>100</td><td>80</td><td>108</td></tr><tr><td>L · 12</td><td>104</td><td>84</td><td>112</td></tr><tr><td>XL · 14</td><td>108</td><td>88</td><td>116</td></tr></tbody></table><p data-es="Medidas en centímetros. ¿Dudas con tu talla? Escríbenos por WhatsApp.">Measurements in centimetres. Unsure about your size? Message us on WhatsApp.</p></details><div class="ob-qrow" style="display:none"><div class="ob-lb" data-es="Cantidad">Quantity</div><div class="ob-qty"><button type="button" id="obQm" aria-label="−">−</button><span id="obQn">1</span><button type="button" id="obQp" aria-label="+">+</button></div></div><button class="ob-add" id="obAdd" disabled><span data-es="Coming soon">Coming soon</span></button><div class="ob-msg" id="obMsg"></div><div class="ob-share"><a id="obWa" href="https://wa.me/573169496122" target="_blank" rel="noopener"><span data-es="¿Dudas? Pregúntanos por WhatsApp">Questions? Ask us on WhatsApp</span></a><button type="button" id="obShare"><span data-es="Compartir">Share</span></button></div><div class="ob-how" id="obHow"><div class="ob-lb" data-es="How to order">How to order</div><ul><li data-es="Online ordering in US dollars opens soon.">Online ordering in US dollars opens soon.</li><li data-es="x">Want a piece now? <a href="https://wa.me/573169496122" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will help you with your order.</li><li data-es="Every piece ships from Colombia to the United States.">Every piece ships from Colombia to the United States.</li><li data-es="Pre-order pieces are made as a priority and ship in 2 to 4 weeks.">Pre-order pieces are made as a priority and ship in 2 to 4 weeks.</li></ul></div></div></div></div>
 <button class="ob-bag" id="obBag"></button>
 <aside class="ob-cart" id="obCart" aria-label="Bolsa"><button class="ob-x" id="obCX" aria-label="Cerrar">×</button><h4 data-es="Tu bolsa">Your bag</h4><div class="ob-lines" id="obLines"></div><div class="ob-foot"><div class="ob-tot"><span data-es="Subtotal">Subtotal</span><span id="obTot"></span></div><p data-es="IVA incluido. Envío gratis en Colombia por compras desde $350.000.">VAT included. Free shipping in Colombia on orders from COP 350,000.</p><p class="ob-ship" id="obShip"></p><button class="ob-add" id="obPay"><span data-es="Pagar">Checkout</span></button><button type="button" class="ob-keep" id="obKeep"><span data-es="Seguir comprando">Continue shopping</span></button></div></aside>
 <script>
@@ -756,7 +757,7 @@ function render(c){if(!c){bag.classList.remove('on');return}window._oc=c;cartId=
  document.getElementById('obTot').textContent=money(c.cost.subtotalAmount.amount);cart.dataset.url=c.checkoutUrl;
  var sub=+c.cost.subtotalAmount.amount,sh=document.getElementById('obShip');if(sh){sh.textContent=(c.totalQuantity>0)?(sub>=350000?t('Tu pedido tiene envío gratis en Colombia.','Your order ships free in Colombia.'):t('Te faltan '+money(350000-sub)+' para el envío gratis en Colombia.','Add '+money(350000-sub)+' more for free shipping in Colombia.')):''}}
 if(cartId)gql('query($id:ID!){cart(id:$id){...L}}'+LF,{id:cartId}).then(function(r){render(r.data&&r.data.cart)});
-function openP(handle,card){ov.classList.add('on');var g=document.getElementById('obGuide');if(g){g.open=false;g.style.display=(card.dataset.cat==='mujer')?'':'none';}var md=document.getElementById('obModel');if(md)md.style.display=(card.dataset.cat==='mujer')?'':'none';var gs=[].map.call(card.querySelectorAll('.col-card__img img'),function(x){return x.src});window._og={s:gs,i:0};showG(0);document.getElementById('obTh').innerHTML=gs.length>1?gs.map(function(u,j){return '<button type="button" data-gi="'+j+'"><img src="'+u+'" alt=""></button>'}).join(''):'';document.getElementById('obPrev').style.display=document.getElementById('obNext').style.display=gs.length>1?'':'none';var tg=card.querySelector('.col-card__t'),ds=card.querySelector('.col-card__d'),cl=card.querySelector('.col-card__m span'),pr=card.querySelector('.col-card__pre');document.getElementById('obTag').textContent=tg?tg.textContent:'';document.getElementById('obDesc').innerHTML=ds?ds.innerHTML:'';document.getElementById('obColors').textContent=cl&&!cl.classList.contains('col-card__p')?cl.textContent:'';document.getElementById('obPre').textContent=pr?pr.textContent:'';
+function openP(handle,card){window._oh=handle;window._oc2=card;ov.classList.add('on');var g=document.getElementById('obGuide');if(g){g.open=false;g.style.display=(card.dataset.cat==='mujer')?'':'none';}var md=document.getElementById('obModel');if(md)md.style.display=(card.dataset.cat==='mujer')?'':'none';var gs=[].map.call(card.querySelectorAll('.col-card__img img'),function(x){return x.src});window._og={s:gs,i:0};showG(0);document.getElementById('obTh').innerHTML=gs.length>1?gs.map(function(u,j){return '<button type="button" data-gi="'+j+'"><img src="'+u+'" alt=""></button>'}).join(''):'';document.getElementById('obPrev').style.display=document.getElementById('obNext').style.display=gs.length>1?'':'none';var tg=card.querySelector('.col-card__t'),ds=card.querySelector('.col-card__d'),cl=card.querySelector('.col-card__m span'),pr=card.querySelector('.col-card__pre');document.getElementById('obTag').textContent=tg?tg.textContent:'';document.getElementById('obDesc').innerHTML=ds?ds.innerHTML:'';document.getElementById('obColors').textContent=cl&&!cl.classList.contains('col-card__p')?cl.textContent:'';document.getElementById('obPre').textContent=pr?pr.textContent:'';
  document.getElementById('obT').textContent=card.querySelector('h3').textContent;document.getElementById('obP').textContent=card.querySelector('.col-card__p').textContent;
  document.getElementById('obOpts').innerHTML='';document.getElementById('obMsg').textContent='';P=null;sel={};setQ(1);upd();if(window.OB_US){document.getElementById('obAdd').disabled=true;return}
  gql('query($h:String!){product(handle:$h){options{name values} variants(first:50){edges{node{id availableForSale currentlyNotInStock selectedOptions{name value}}}}}}',{h:handle}).then(function(r){P=r.data.product;var h='';
@@ -789,7 +790,7 @@ document.querySelectorAll('.col-card').forEach(function(c){var f=function(e){e.p
 document.addEventListener('keydown',function(e){if(!ov.classList.contains('on'))return;if(e.key==='Escape')ov.classList.remove('on');if(e.key==='ArrowLeft')showG(window._og.i-1);if(e.key==='ArrowRight')showG(window._og.i+1)});
 document.getElementById('obX').onclick=function(){ov.classList.remove('on')};ov.addEventListener('click',function(e){if(e.target===ov)ov.classList.remove('on')});
 document.getElementById('obCX').onclick=function(){cart.classList.remove('on')};bag.onclick=function(){cart.classList.add('on')};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){ov.classList.remove('on');cart.classList.remove('on')}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){ov.classList.remove('on');cart.classList.remove('on')}});window.obOpenH=function(h){var c=document.querySelector('.col-card[data-handle="'+h+'"]');if(c){openP(h,c);return true}return false};
 })();
 </script>
 <script>(function(){var v=document.getElementById("trinoFilm"),b=document.getElementById("trinoSnd");if(!v||!b)return;v.src=(window.innerWidth>=900?v.dataset.lg:v.dataset.sm);v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});b.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){v.volume=.8;v.play()}b.setAttribute("aria-pressed",String(!v.muted))})})();</script>
@@ -801,6 +802,19 @@ function close(){p.hidden=true;b.setAttribute('aria-expanded','false')}
 b.addEventListener('click',function(e){e.stopPropagation();var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false')});
 p.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('button[data-lang]'))setTimeout(close,150)});
 document.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();</script>
+<script>(function(){var ov=document.getElementById('obOv');if(!ov)return;var us=!!window.OB_US,base='https://ornitheastyle.com';
+function url(){return us?base+'/us':base+'/prenda/'+window._oh}
+function name(){var t=document.getElementById('obT');return t?t.textContent:''}
+function es(){return (document.documentElement.lang||'es').indexOf('es')===0}
+var was=false;new MutationObserver(function(){var on=ov.classList.contains('on');if(on===was)return;was=on;
+ if(on){var wa=document.getElementById('obWa');if(wa)wa.href='https://wa.me/573169496122?text='+encodeURIComponent((es()?'Hola ORNITHEA, quiero información sobre: ':'Hello ORNITHEA, I would like information about: ')+name()+' · '+url());
+  if(!us&&window._oh){if(location.pathname.replace(/\.html$/,'')!=='/prenda/'+window._oh)history.pushState({p:window._oh},'','/prenda/'+window._oh);document.title=name()+' · ORNITHEA'}}
+ else if(!us&&/^\/prenda\//.test(location.pathname)){history.pushState({},'','/');document.title=es()?'ORNITHEA · Moda consciente · Conservación de aves':'ORNITHEA · Conscious fashion · Bird conservation'}}).observe(ov,{attributes:true,attributeFilter:['class']});
+var sh=document.getElementById('obShare');if(sh)sh.onclick=function(){var u=url(),n=name();if(navigator.share){navigator.share({title:n+' · ORNITHEA',url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var sp=sh.querySelector('span');var o=sp.textContent;sp.textContent=es()?'Enlace copiado':'Link copied';setTimeout(function(){sp.textContent=o},1800)})}};
+function fromPath(){var m=location.pathname.match(/^\/prenda\/([a-z0-9-]+)(?:\.html)?$/);if(m){if(!(ov.classList.contains('on')&&window._oh===m[1])){var c=document.getElementById('coleccion');if(c)c.scrollIntoView();window.obOpenH&&window.obOpenH(m[1])}}else if(ov.classList.contains('on')){ov.classList.remove('on')}}
+window.addEventListener('popstate',fromPath);
+if(!us)window.addEventListener('load',function(){setTimeout(fromPath,200)});
 })();</script>
 <script>document.addEventListener("DOMContentLoaded",function(){if(window.ornSetLang)window.ornSetLang(document.documentElement.lang||"en");});</script>
 </body></html>

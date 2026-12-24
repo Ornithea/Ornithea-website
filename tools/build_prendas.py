@@ -1,0 +1,55 @@
+# Genera /prenda/<handle>.html (una pagina por prenda, con su propio enlace y vista previa para WhatsApp/Instagram/Google)
+# a partir de index.html. Correr despues de cualquier cambio en index.html:  python3 tools/build_prendas.py
+import re, os, html, json
+from PIL import Image
+root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src=open(os.path.join(root,'index.html'),encoding='utf-8').read()
+base=src
+base=re.sub(r'((?:src|href|poster)=")(coleccion/|media/)',r'\1/\2',base)
+base=re.sub(r'(["\'])(media/trino-film)',r'\1/\2',base)
+base=re.sub(r'href="(cambios|privacidad)\.html"',r'href="/\1.html"',base)
+base=base.replace('&lt;a href=&quot;cambios.html&quot;','&lt;a href=&quot;/cambios.html&quot;').replace('&lt;a href=&quot;privacidad.html&quot;','&lt;a href=&quot;/privacidad.html&quot;')
+out=os.path.join(root,'prenda'); os.makedirs(out,exist_ok=True)
+ogd=os.path.join(root,'coleccion','og'); os.makedirs(ogd,exist_ok=True)
+cards=re.findall(r'<article class="col-card rv" data-handle="([^"]+)"[^>]*>(.*?)</article>',src,re.S)
+urls=[]
+def strip(t): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',html.unescape(t))).strip()
+for h,body in cards:
+    name=html.unescape(re.search(r'class="col-card__lnk" href="[^"]+" data-es="([^"]*)"',body).group(1))
+    d=re.search(r'class="col-card__d" hidden data-es="([^"]*)"',body); desc=strip(html.unescape(d.group(1))) if d else ''
+    short=(desc[:155].rsplit(' ',1)[0]+'…') if len(desc)>158 else desc
+    img=re.search(r'<img src="(coleccion/[^"]+)"',body).group(1)
+    pr=re.search(r'class="col-card__p" data-es="([^"]*)"',body); price=html.unescape(pr.group(1)) if pr else ''
+    num=re.sub(r'[^0-9]','',price.split('·')[0])
+    og='coleccion/og/%s.jpg'%h
+    im=Image.open(os.path.join(root,img)).convert('RGB'); W,H=im.size
+    t=1200/W; im=im.resize((1200,int(H*t)),Image.LANCZOS)
+    if im.height>1500: y=int((im.height-1500)*0.3); im=im.crop((0,y,1200,y+1500))
+    im.save(os.path.join(root,og),'JPEG',quality=84,optimize=True,progressive=True)
+    ow,oh=im.size
+    u='https://ornitheastyle.com/prenda/'+h
+    e=lambda x: html.escape(x,quote=True)
+    p=base
+    p=re.sub(r'<title>[^<]*</title>','<title>%s · ORNITHEA</title>'%e(name),p,count=1)
+    p=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="%s">'%e(short or name),p,count=1)
+    p=p.replace('<link rel="canonical" href="https://ornitheastyle.com/">','<link rel="canonical" href="%s">'%u,1)
+    p=p.replace('<meta property="og:type" content="website">','<meta property="og:type" content="product">',1)
+    p=p.replace('<meta property="og:url" content="https://ornitheastyle.com/">','<meta property="og:url" content="%s">'%u,1)
+    p=re.sub(r'<meta property="og:title" content="[^"]*">','<meta property="og:title" content="%s · ORNITHEA">'%e(name),p,count=1)
+    p=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="%s">'%e(short or name),p,count=1)
+    p=p.replace('<meta property="og:image" content="https://ornitheastyle.com/og-image.jpg">','<meta property="og:image" content="https://ornitheastyle.com/%s">'%og,1)
+    p=re.sub(r'<meta property="og:image:width" content="\d+">','<meta property="og:image:width" content="%d">'%ow,p,count=1)
+    p=re.sub(r'<meta property="og:image:height" content="\d+">','<meta property="og:image:height" content="%d">'%oh,p,count=1)
+    ld={"@context":"https://schema.org","@type":"Product","name":name,"description":desc or name,"image":"https://ornitheastyle.com/"+og,"brand":{"@type":"Brand","name":"ORNITHEA"},"url":u}
+    if num: ld["offers"]={"@type":"Offer","priceCurrency":"COP","price":num,"url":u,"availability":"https://schema.org/InStock"}
+    p=p.replace('</head>','<script type="application/ld+json">%s</script>\n</head>'%json.dumps(ld,ensure_ascii=False),1)
+    open(os.path.join(out,h+'.html'),'w',encoding='utf-8').write(p)
+    urls.append(u)
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+for u in ['https://ornitheastyle.com/','https://ornitheastyle.com/us','https://ornitheastyle.com/pasaporte','https://ornitheastyle.com/cambios','https://ornitheastyle.com/privacidad']+urls:
+    sm+='  <url><loc>%s</loc></url>\n'%u
+sm+='</urlset>\n'
+open(os.path.join(root,'sitemap.xml'),'w').write(sm)
+if not os.path.exists(os.path.join(root,'robots.txt')):
+    open(os.path.join(root,'robots.txt'),'w').write('User-agent: *\nAllow: /\nSitemap: https://ornitheastyle.com/sitemap.xml\n')
+print(len(urls),'prendas')
