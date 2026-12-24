@@ -258,6 +258,26 @@ section{padding:120px 0}
 .col-card__p{color:var(--ink);white-space:nowrap}
 .col-intl{text-align:center;margin-top:34px}.col-intl p{color:var(--ink2);font-size:15px;margin-bottom:18px}
 .col-note{margin-top:56px}
+/* catálogo estilo galería (dic 2026) */
+.col-shop{position:relative;left:50%;transform:translateX(-50%);width:calc(100vw - 48px);max-width:1640px}
+.col-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 0;margin-bottom:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.col-bar .col-tabs{margin:0;gap:34px}
+.col-count{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);min-width:150px}.col-count b{font-weight:400;color:var(--ink)}
+.col-sort{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);min-width:150px;justify-content:flex-end}
+.col-sort select{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='6'><path d='M0 0l4.5 6L9 0z' fill='%236b6259'/></svg>") no-repeat right center;border:0;font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);padding:2px 16px 2px 0;cursor:pointer}
+.col-shop .col-grid{grid-template-columns:repeat(4,1fr);gap:40px 22px}
+.col-shop .col-card{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline}
+.col-shop .col-card__img{grid-column:1/-1;aspect-ratio:10/13;margin-bottom:14px}
+.col-shop .col-card h3{grid-column:1;margin:0;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.25}
+.col-shop .col-card__t,.col-shop .col-card__pre,.col-shop .col-buy-btn,.col-shop .col-dots{display:none!important}
+.col-shop .col-card__m{grid-column:2;grid-row:2;margin:0;padding:0;border:0;display:block;text-align:right}
+.col-shop .col-card__m>span:first-child{display:none}
+.col-shop .col-card__p{font-size:11px;letter-spacing:.12em;color:var(--ink2)}
+.col-shop .col-card:hover .col-card__img img{transform:none}
+.col-shop .col-card:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:1100px){.col-shop .col-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:800px){.col-shop{width:calc(100vw - 24px)}.col-shop .col-grid{grid-template-columns:repeat(2,1fr);gap:30px 12px}.col-bar{flex-wrap:wrap;justify-content:space-between;row-gap:12px}.col-bar .col-tabs{order:-1;width:100%;justify-content:center;gap:22px}.col-count,.col-sort{min-width:0}.col-shop .col-card{grid-template-columns:1fr}.col-shop .col-card__m{grid-column:1;grid-row:3;text-align:left;margin-top:4px}.col-shop .col-card h3{font-size:15px}}
+
 @media (max-width:900px){.col-grid{grid-template-columns:repeat(2,1fr);gap:40px 18px}}
 @media (max-width:560px){.col-grid{grid-template-columns:1fr}.col-tabs{gap:22px;flex-wrap:wrap}}
 .film{display:grid;grid-template-columns:minmax(0,360px) minmax(0,380px);gap:72px;align-items:center;justify-content:center;max-width:1020px;margin:0 auto 110px}
@@ -384,7 +404,8 @@ section{padding:120px 0}
     </div>
 
     <!-- Video TRINO retirado temporalmente (2026-12-04) -->
-    <div class="tabs col-tabs" id="coleccion" aria-label="TRINO"><button class="on" data-f="all" data-es="Todo">All</button><button data-f="mujer" data-es="Mujer">Women</button><button data-f="unisex">Unisex</button><button data-f="accesorios" data-es="Accesorios">Accessories</button></div>
+    <div class="col-shop">
+    <div class="col-bar" id="coleccion"><span class="col-count"><b id="colN">14</b> <span data-es="piezas">pieces</span></span><div class="tabs col-tabs" aria-label="TRINO"><button class="on" data-f="all" data-es="Todo">All</button><button data-f="mujer" data-es="Mujer">Women</button><button data-f="unisex">Unisex</button><button data-f="accesorios" data-es="Accesorios">Accessories</button></div><label class="col-sort"><span data-es="Ordenar por">Sort by</span><select id="colSort" aria-label="Ordenar"><option value="f" data-es="Destacados">Featured</option><option value="pa" data-es="Precio: menor a mayor">Price: low to high</option><option value="pd" data-es="Precio: mayor a menor">Price: high to low</option></select></label></div>
     <div class="col-grid">
       <article class="col-card rv" data-handle="blusa-lino-escote-v-bolero" data-cat="mujer">
         <div class="col-card__img"><img src="coleccion/blu01-a.webp" alt="Blusa de lino con escote en V y bolero" loading="lazy"><img class="col-card__alt" src="coleccion/blu01-b.webp" alt="" loading="lazy"></div>
@@ -500,6 +521,7 @@ section{padding:120px 0}
         <div class="col-card__m"><span data-es="Mismo color o combinadas">Same colour or mixed</span><span class="col-card__p" data-es="COP 260.000">COP 260,000 · ≈ USD 75</span></div>
         <button type="button" class="col-buy-btn" data-buy="set-bolsas-de-lavado"><span data-es="Comprar">Buy</span></button>
       </article>
+    </div>
     </div>
     <p class="soon-note col-note" data-es="Precios en pesos colombianos, IVA incluido. Envío gratis en Colombia por compras desde $350.000. El 1 % de cada venta protege a las aves que nos inspiran.">Prices in Colombian pesos, VAT included; USD prices are for reference. Free shipping in Colombia on orders from COP 350,000; international orders via WhatsApp. 1% of every sale protects the birds that inspire us.</p>
     <div class="col-intl"><p data-es="¿Compras desde fuera de Colombia? Escríbenos y te acompañamos con tu pedido y el envío.">Shopping from outside Colombia? Write to us and we will help you with your order and shipping.</p><a class="btn" href="https://wa.me/573169496122?text=Hola%20ORNITHEA%2C%20quisiera%20hacer%20un%20pedido%20internacional" target="_blank" rel="noopener"><span data-es="Escríbenos por WhatsApp">Message us on WhatsApp</span></a></div>
@@ -698,7 +720,11 @@ document.documentElement.classList.remove('no-js');
 </script>
 <script>
 (function(){var t=document.querySelectorAll('.col-tabs button'),c=document.querySelectorAll('.col-card');
-t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');c.forEach(function(k){k.hidden=!(f==='all'||k.getAttribute('data-cat')===f)})})});
+t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.getAttribute('data-f');c.forEach(function(k){k.hidden=!(f==='all'||k.getAttribute('data-cat')===f)});cnt()})});
+var N=document.getElementById('colN');function cnt(){if(N)N.textContent=[].filter.call(c,function(k){return !k.hidden}).length}cnt();
+var G=document.querySelector('.col-grid'),S=document.getElementById('colSort'),ord=[].slice.call(c);
+function pr(k){var e=k.querySelector('.col-card__p');var v=(e&&(e.getAttribute('data-es')||e.getAttribute('data-en')||e.textContent))||'';var m=v.replace(/[^0-9.,]/g,' ').trim().split(/\s+/)[0]||'0';return parseInt(m.replace(/[.,]/g,''),10)||0}
+if(S&&G)S.addEventListener('change',function(){var a=ord.slice();if(S.value==='pa')a.sort(function(x,y){return pr(x)-pr(y)});else if(S.value==='pd')a.sort(function(x,y){return pr(y)-pr(x)});a.forEach(function(k){G.appendChild(k)})});
 c.forEach(function(k){var box=k.querySelector('.col-card__img'),im=box.querySelectorAll('img'),i=0,tm=null,d=null;
  im[0].classList.add('on'); if(im.length<2)return;
  d=document.createElement('span');d.className='col-dots';im.forEach(function(_,j){var e=document.createElement('i');if(!j)e.className='on';d.appendChild(e)});box.appendChild(d);
