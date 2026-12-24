@@ -27,6 +27,12 @@ sub(r'(<p class="soon-note col-note" data-es=")[^"]*(">)[^<]*(</p>)',r'\1Prices 
 # 5) compras pendientes: botones desactivados y sin carrito de la tienda en pesos
 sub(r'<button type="button" class="col-buy-btn" data-buy="[^"]*"><span data-es="[^"]*">[^<]*</span></button>','<button type="button" class="col-buy-btn" disabled aria-disabled="true"><span data-es="Coming soon">Coming soon</span></button>')
 sub(r"try\{cartId=localStorage\.getItem\('ob-cart'\)\}catch\(e\)\{\}","")
+
+# 6) ventana del producto en EE. UU.: sin compra todavia
+sub(r'<div class="ob-ov" id="obOv"','<script>window.OB_US=true</script><div class="ob-ov" id="obOv"',count=1)
+sub(r'<div class="ob-qrow">','<div class="ob-qrow" style="display:none">',count=1)
+sub(r'<button class="ob-add" id="obAdd"><span data-es="[^"]*">[^<]*</span></button>','<button class="ob-add" id="obAdd" disabled><span data-es="Coming soon">Coming soon</span></button>',count=1)
+sub(r'<div class="ob-how" id="obHow">.*?</ul></div>','<div class="ob-how" id="obHow"><div class="ob-lb" data-es="How to order">How to order</div><ul><li data-es="Online ordering in US dollars opens soon.">Online ordering in US dollars opens soon.</li><li data-es="x">Want a piece now? <a href="https://wa.me/573169496122" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will help you with your order.</li><li data-es="Every piece ships from Colombia to the United States.">Every piece ships from Colombia to the United States.</li><li data-es="Pre-order pieces are made as a priority and ship in 2 to 4 weeks.">Pre-order pieces are made as a priority and ship in 2 to 4 weeks.</li></ul></div>',count=1,flags=re.S)
 os.makedirs(os.path.join(root,'us'),exist_ok=True)
 open(os.path.join(root,'us','index.html'),'w',encoding='utf-8').write(s)
 print('ok', len(s))
