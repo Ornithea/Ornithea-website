@@ -258,6 +258,9 @@ section{padding:120px 0}
 .col-card__p{color:var(--ink);white-space:nowrap}
 .col-intl{text-align:center;margin-top:34px}.col-intl p{color:var(--ink2);font-size:15px;margin-bottom:18px}
 .col-note{margin-top:56px}
+/* tarjetas: solo nombre y precio; el resto se descubre en la ficha (dic 2026) */
+.col-card__t{display:none}.col-card__m>span:first-child{display:none}.col-card__m{justify-content:flex-start;margin-top:14px}
+
 @media (max-width:900px){.col-grid{grid-template-columns:repeat(2,1fr);gap:40px 18px}}
 @media (max-width:560px){.col-grid{grid-template-columns:1fr}.col-tabs{gap:22px;flex-wrap:wrap}}
 .film{display:grid;grid-template-columns:minmax(0,360px) minmax(0,380px);gap:72px;align-items:center;justify-content:center;max-width:1020px;margin:0 auto 110px}
