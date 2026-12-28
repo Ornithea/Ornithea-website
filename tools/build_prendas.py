@@ -42,7 +42,19 @@ for h,body in cards:
     p=re.sub(r'<meta property="og:image:width" content="\d+">','<meta property="og:image:width" content="%d">'%ow,p,count=1)
     p=re.sub(r'<meta property="og:image:height" content="\d+">','<meta property="og:image:height" content="%d">'%oh,p,count=1)
     ld={"@context":"https://schema.org","@type":"Product","name":name,"description":desc or name,"image":"https://www.ornitheastyle.com/"+og,"brand":{"@type":"Brand","name":"ORNITHEA"},"url":u}
-    if num: ld["offers"]={"@type":"Offer","priceCurrency":"COP","price":num,"url":u,"availability":"https://schema.org/InStock"}
+    if num:
+        ship=0 if float(num)>=350000 else 15000
+        ld["offers"]={"@type":"Offer","priceCurrency":"COP","price":num,"url":u,"availability":"https://schema.org/InStock",
+            "shippingDetails":{"@type":"OfferShippingDetails",
+                "shippingRate":{"@type":"MonetaryAmount","value":ship,"currency":"COP"},
+                "shippingDestination":{"@type":"DefinedRegion","addressCountry":"CO"},
+                "deliveryTime":{"@type":"ShippingDeliveryTime",
+                    "handlingTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":3,"unitCode":"DAY"},
+                    "transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":5,"unitCode":"DAY"}}},
+            "hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"CO",
+                "returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":15,
+                "returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility",
+                "refundType":"https://schema.org/ExchangeRefund","merchantReturnLink":"https://www.ornitheastyle.com/cambios"}}
     p=p.replace('</head>','<script type="application/ld+json">%s</script>\n</head>'%json.dumps(ld,ensure_ascii=False),1)
     open(os.path.join(out,h+'.html'),'w',encoding='utf-8').write(p)
     cat=re.search(r'data-cat="([^"]+)"',src[src.index('data-handle="%s"'%h):src.index('data-handle="%s"'%h)+300]).group(1)
